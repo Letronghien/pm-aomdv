@@ -1,0 +1,13 @@
+ns3-src/ns-allinone-3.40/ns-3.40/build/
+ns3-src/ns-allinone-3.40/ns-3.40/.lock-ns3*
+ns3-src/ns-allinone-3.40/ns-3.40/cmake-cache/
+ns3-src/ns-allinone-3.40/*.tar.bz2
+*.o
+*.a
+*.so
+*.pyc
+__pycache__/
+logs/
+queue_paper/worker_*.sh
+queue_paper/monitor.sh
+queue_paper/queue.lock
