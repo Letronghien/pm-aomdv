@@ -1,0 +1,7 @@
+2026-12-30 16:29:41  START extra
+2026-12-30 16:29:41  636 runs, 7 in parallel, results in /home/letronghien/fanet/fanet-multipath/results/extra
+Merged 636 runs, 0 missing
+Next: bash scripts/push_results.sh extra
+2026-12-30 18:00:08  SIMULATION: done
+2026-12-30 18:00:12  ANALYSIS: done
+2026-12-30 18:00:12  COMPRESSION: done (92K)
