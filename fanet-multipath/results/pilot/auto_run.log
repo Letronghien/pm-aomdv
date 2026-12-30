@@ -1,0 +1,7 @@
+2026-12-30 08:32:25  START pilot
+2026-12-30 08:32:25  231 runs, 7 in parallel, results in /home/letronghien/fanet/fanet-multipath/results/pilot
+Merged 231 runs, 0 missing
+Next: bash scripts/push_results.sh pilot
+2026-12-30 09:13:43  SIMULATION: done
+2026-12-30 09:13:55  ANALYSIS: done
+2026-12-30 09:13:55  COMPRESSION: done (32K)

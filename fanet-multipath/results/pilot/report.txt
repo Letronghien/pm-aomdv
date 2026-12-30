@@ -1,0 +1,334 @@
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.5.3 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "/home/letronghien/fanet/fanet-multipath/scripts/analyze.py", line 11, in <module>
+    import pandas as pd
+  File "/home/letronghien/.local/lib/python3.12/site-packages/pandas/__init__.py", line 46, in <module>
+    from pandas.core.api import (
+  File "/home/letronghien/.local/lib/python3.12/site-packages/pandas/core/api.py", line 27, in <module>
+    from pandas.core.arrays import Categorical
+  File "/home/letronghien/.local/lib/python3.12/site-packages/pandas/core/arrays/__init__.py", line 1, in <module>
+    from pandas.core.arrays.arrow import ArrowExtensionArray
+  File "/home/letronghien/.local/lib/python3.12/site-packages/pandas/core/arrays/arrow/__init__.py", line 5, in <module>
+    from pandas.core.arrays.arrow.array import ArrowExtensionArray
+  File "/home/letronghien/.local/lib/python3.12/site-packages/pandas/core/arrays/arrow/array.py", line 65, in <module>
+    from pandas.core import (
+  File "/home/letronghien/.local/lib/python3.12/site-packages/pandas/core/ops/__init__.py", line 9, in <module>
+    from pandas.core.ops.array_ops import (
+  File "/home/letronghien/.local/lib/python3.12/site-packages/pandas/core/ops/array_ops.py", line 55, in <module>
+    from pandas.core.computation import expressions
+  File "/home/letronghien/.local/lib/python3.12/site-packages/pandas/core/computation/expressions.py", line 23, in <module>
+    from pandas.core.computation.check import NUMEXPR_INSTALLED
+  File "/home/letronghien/.local/lib/python3.12/site-packages/pandas/core/computation/check.py", line 5, in <module>
+    ne = import_optional_dependency("numexpr", errors="warn")
+  File "/home/letronghien/.local/lib/python3.12/site-packages/pandas/compat/_optional.py", line 158, in import_optional_dependency
+    module = importlib.import_module(name)
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "/usr/lib/python3/dist-packages/numexpr/__init__.py", line 24, in <module>
+    from numexpr.interpreter import MAX_THREADS, use_vml, __BLOCK_SIZE1__
+Traceback (most recent call last):
+  File "/home/letronghien/.local/lib/python3.12/site-packages/numpy/core/_multiarray_umath.py", line 46, in __getattr__
+    raise ImportError(msg)
+ImportError: 
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.5.3 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.5.3 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "/home/letronghien/fanet/fanet-multipath/scripts/analyze.py", line 11, in <module>
+    import pandas as pd
+  File "/home/letronghien/.local/lib/python3.12/site-packages/pandas/__init__.py", line 46, in <module>
+    from pandas.core.api import (
+  File "/home/letronghien/.local/lib/python3.12/site-packages/pandas/core/api.py", line 27, in <module>
+    from pandas.core.arrays import Categorical
+  File "/home/letronghien/.local/lib/python3.12/site-packages/pandas/core/arrays/__init__.py", line 1, in <module>
+    from pandas.core.arrays.arrow import ArrowExtensionArray
+  File "/home/letronghien/.local/lib/python3.12/site-packages/pandas/core/arrays/arrow/__init__.py", line 5, in <module>
+    from pandas.core.arrays.arrow.array import ArrowExtensionArray
+  File "/home/letronghien/.local/lib/python3.12/site-packages/pandas/core/arrays/arrow/array.py", line 79, in <module>
+    from pandas.core.arrays.masked import BaseMaskedArray
+  File "/home/letronghien/.local/lib/python3.12/site-packages/pandas/core/arrays/masked.py", line 56, in <module>
+    from pandas.core import (
+  File "/home/letronghien/.local/lib/python3.12/site-packages/pandas/core/nanops.py", line 54, in <module>
+    bn = import_optional_dependency("bottleneck", errors="warn")
+  File "/home/letronghien/.local/lib/python3.12/site-packages/pandas/compat/_optional.py", line 158, in import_optional_dependency
+    module = importlib.import_module(name)
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "/usr/lib/python3/dist-packages/bottleneck/__init__.py", line 7, in <module>
+    from .move import (move_argmax, move_argmin, move_max, move_mean, move_median,
+Traceback (most recent call last):
+  File "/home/letronghien/.local/lib/python3.12/site-packages/numpy/core/_multiarray_umath.py", line 46, in __getattr__
+    raise ImportError(msg)
+ImportError: 
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.5.3 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+
+== Check that parameters take effect ==
+  OK
+
+== PREDICT vs AOMDV, same condition (paired difference ± 95% CI half-width) ==
+  E0              PREDICT  pdr             n=3      99.91 vs    99.77  diff   +0.14 ±  0.15  dz=+2.24  p_Holm=0.605 
+  E0              PREDICT  delay_ms        n=3       2.77 vs     2.57  diff   +0.20 ±  0.99  dz=+0.49  p_Holm=1.000 
+  E0              PREDICT  late_100ms_pct  n=3       0.20 vs     0.18  diff   +0.02 ±  0.17  dz=+0.29  p_Holm=1.000 
+  E0              PREDICT  nrl             n=3       2.11 vs     1.95  diff   +0.16 ±  0.51  dz=+0.76  p_Holm=0.535 
+  E1_n100         PREDICT  pdr             n=3      98.27 vs    89.29  diff   +8.99 ± 27.39  dz=+0.82  p_Holm=0.881 
+  E1_n100         PREDICT  delay_ms        n=3      14.27 vs    14.07  diff   +0.20 ± 13.37  dz=+0.04  p_Holm=1.000 
+  E1_n100         PREDICT  late_100ms_pct  n=3       0.65 vs     0.76  diff   -0.11 ±  0.51  dz=-0.55  p_Holm=1.000 
+  E1_n100         PREDICT  nrl             n=3       6.16 vs     5.69  diff   +0.47 ±  1.06  dz=+1.11  p_Holm=0.535 
+  E1_n30          PREDICT  pdr             n=3      90.24 vs    88.01  diff   +2.23 ±  6.92  dz=+0.80  p_Holm=0.881 
+  E1_n30          PREDICT  delay_ms        n=3      40.23 vs    53.26  diff  -13.03 ± 63.67  dz=-0.51  p_Holm=1.000 
+  E1_n30          PREDICT  late_100ms_pct  n=3       1.90 vs     2.49  diff   -0.58 ±  1.35  dz=-1.07  p_Holm=1.000 
+  E1_n30          PREDICT  nrl             n=3       2.16 vs     1.54  diff   +0.62 ±  0.35  dz=+4.34  p_Holm=0.119 
+  E1_n50          PREDICT  pdr             n=3      99.23 vs    97.28  diff   +1.94 ±  2.26  dz=+2.13  p_Holm=0.605 
+  E1_n50          PREDICT  delay_ms        n=3       9.33 vs    10.75  diff   -1.42 ± 15.34  dz=-0.23  p_Holm=1.000 
+  E1_n50          PREDICT  late_100ms_pct  n=3       0.47 vs     0.85  diff   -0.38 ±  0.64  dz=-1.47  p_Holm=1.000 
+  E1_n50          PREDICT  nrl             n=3       2.85 vs     2.24  diff   +0.61 ±  0.19  dz=+7.82  p_Holm=0.067 
+  E1_n80          PREDICT  pdr             n=3      99.28 vs    97.26  diff   +2.03 ±  1.06  dz=+4.76  p_Holm=0.187 
+  E1_n80          PREDICT  delay_ms        n=3      15.12 vs    13.17  diff   +1.95 ±  6.04  dz=+0.80  p_Holm=1.000 
+  E1_n80          PREDICT  late_100ms_pct  n=3       0.73 vs     0.85  diff   -0.12 ±  0.28  dz=-1.12  p_Holm=1.000 
+  E1_n80          PREDICT  nrl             n=3       4.86 vs     4.02  diff   +0.84 ±  0.26  dz=+8.02  p_Holm=0.067 
+  E2_v10          PREDICT  pdr             n=3      99.35 vs    97.37  diff   +1.98 ±  3.71  dz=+1.33  p_Holm=0.776 
+  E2_v10          PREDICT  delay_ms        n=3       5.13 vs     6.28  diff   -1.15 ±  3.99  dz=-0.71  p_Holm=1.000 
+  E2_v10          PREDICT  late_100ms_pct  n=3       0.23 vs     0.36  diff   -0.13 ±  0.19  dz=-1.72  p_Holm=1.000 
+  E2_v10          PREDICT  nrl             n=3       2.54 vs     2.06  diff   +0.48 ±  0.19  dz=+6.31  p_Holm=0.074 
+  E2_v20          PREDICT  pdr             n=3      98.30 vs    96.53  diff   +1.76 ±  1.26  dz=+3.47  p_Holm=0.319 
+  E2_v20          PREDICT  delay_ms        n=3      19.33 vs    19.09  diff   +0.23 ±  3.26  dz=+0.18  p_Holm=1.000 
+  E2_v20          PREDICT  late_100ms_pct  n=3       1.11 vs     1.29  diff   -0.18 ±  0.50  dz=-0.88  p_Holm=1.000 
+  E2_v20          PREDICT  nrl             n=3       3.15 vs     2.42  diff   +0.73 ±  0.24  dz=+7.50  p_Holm=0.067 
+  E2_v30          PREDICT  pdr             n=3      97.90 vs    95.29  diff   +2.61 ±  1.88  dz=+3.44  p_Holm=0.319 
+  E2_v30          PREDICT  delay_ms        n=3      38.87 vs    34.24  diff   +4.64 ± 27.44  dz=+0.42  p_Holm=1.000 
+  E2_v30          PREDICT  late_100ms_pct  n=3       2.16 vs     2.40  diff   -0.24 ±  1.78  dz=-0.33  p_Holm=1.000 
+  E2_v30          PREDICT  nrl             n=3       4.14 vs     2.94  diff   +1.20 ±  0.42  dz=+7.04  p_Holm=0.067 
+  E2_v5           PREDICT  pdr             n=3      99.23 vs    95.66  diff   +3.57 ± 13.76  dz=+0.65  p_Holm=0.881 
+  E2_v5           PREDICT  delay_ms        n=3       4.84 vs     7.13  diff   -2.29 ±  4.80  dz=-1.18  p_Holm=1.000 
+  E2_v5           PREDICT  late_100ms_pct  n=3       0.21 vs     0.41  diff   -0.20 ±  0.40  dz=-1.21  p_Holm=1.000 
+  E2_v5           PREDICT  nrl             n=3       2.31 vs     2.01  diff   +0.29 ±  0.53  dz=+1.38  p_Holm=0.535 
+  E3_f20          PREDICT  pdr             n=3      99.34 vs    97.04  diff   +2.29 ±  3.33  dz=+1.71  p_Holm=0.683 
+  E3_f20          PREDICT  delay_ms        n=3      13.69 vs    14.10  diff   -0.41 ±  7.20  dz=-0.14  p_Holm=1.000 
+  E3_f20          PREDICT  late_100ms_pct  n=3       0.66 vs     0.82  diff   -0.16 ±  0.38  dz=-1.04  p_Holm=1.000 
+  E3_f20          PREDICT  nrl             n=3       2.28 vs     1.57  diff   +0.71 ±  0.12  dz=+14.70  p_Holm=0.023*
+  E3_f30          PREDICT  pdr             n=3      99.35 vs    97.88  diff   +1.47 ±  0.19  dz=+18.71  p_Holm=0.014*
+  E3_f30          PREDICT  delay_ms        n=3      12.89 vs    13.21  diff   -0.32 ±  9.40  dz=-0.08  p_Holm=1.000 
+  E3_f30          PREDICT  late_100ms_pct  n=3       0.61 vs     0.73  diff   -0.12 ±  0.38  dz=-0.76  p_Holm=1.000 
+  E3_f30          PREDICT  nrl             n=3       2.06 vs     1.32  diff   +0.74 ±  0.21  dz=+8.72  p_Holm=0.061 
+  E3_f5           PREDICT  pdr             n=3      99.18 vs    90.88  diff   +8.30 ± 14.27  dz=+1.45  p_Holm=0.776 
+  E3_f5           PREDICT  delay_ms        n=3       7.89 vs    11.10  diff   -3.21 ± 11.03  dz=-0.72  p_Holm=1.000 
+  E3_f5           PREDICT  late_100ms_pct  n=3       0.54 vs     0.72  diff   -0.18 ±  0.79  dz=-0.56  p_Holm=1.000 
+  E3_f5           PREDICT  nrl             n=3       4.37 vs     3.94  diff   +0.43 ±  0.76  dz=+1.42  p_Holm=0.535 
+  E5_nosalvage    PREDICT  pdr             n=3      99.11 vs    96.71  diff   +2.41 ±  2.94  dz=+2.03  p_Holm=0.605 
+  E5_nosalvage    PREDICT  delay_ms        n=3      11.52 vs    12.13  diff   -0.62 ±  3.33  dz=-0.46  p_Holm=1.000 
+  E5_nosalvage    PREDICT  late_100ms_pct  n=3       0.66 vs     0.85  diff   -0.19 ±  0.34  dz=-1.41  p_Holm=1.000 
+  E5_nosalvage    PREDICT  nrl             n=3       2.91 vs     2.27  diff   +0.64 ±  0.31  dz=+5.06  p_Holm=0.102 
+  E6_fading3      PREDICT  pdr             n=3      75.49 vs    70.66  diff   +4.84 ±  9.37  dz=+1.28  p_Holm=0.776 
+  E6_fading3      PREDICT  delay_ms        n=3      69.82 vs    71.15  diff   -1.33 ± 38.32  dz=-0.09  p_Holm=1.000 
+  E6_fading3      PREDICT  late_100ms_pct  n=3       8.10 vs     7.85  diff   +0.25 ±  4.38  dz=+0.14  p_Holm=1.000 
+  E6_fading3      PREDICT  nrl             n=3      15.07 vs    11.07  diff   +4.00 ±  5.98  dz=+1.66  p_Holm=0.513 
+  E6_fail8        PREDICT  pdr             n=3      82.69 vs    81.68  diff   +1.01 ±  0.33  dz=+7.66  p_Holm=0.079 
+  E6_fail8        PREDICT  delay_ms        n=3      13.26 vs    16.69  diff   -3.43 ± 22.58  dz=-0.38  p_Holm=1.000 
+  E6_fail8        PREDICT  late_100ms_pct  n=3       0.75 vs     0.99  diff   -0.24 ±  0.99  dz=-0.61  p_Holm=1.000 
+  E6_fail8        PREDICT  nrl             n=3       3.38 vs     2.63  diff   +0.76 ±  0.43  dz=+4.38  p_Holm=0.119 
+
+== PREDICT vs AODV, same condition (paired difference ± 95% CI half-width) ==
+  E0              PREDICT  pdr             n=3      99.91 vs    99.72  diff   +0.19 ±  0.37  dz=+1.28  p_Holm=0.495 
+  E0              PREDICT  delay_ms        n=3       2.77 vs     1.43  diff   +1.34 ±  5.12  dz=+0.65  p_Holm=1.000 
+  E0              PREDICT  late_100ms_pct  n=3       0.20 vs     0.01  diff   +0.19 ±  0.69  dz=+0.68  p_Holm=1.000 
+  E0              PREDICT  nrl             n=3       2.11 vs     2.01  diff   +0.09 ±  0.34  dz=+0.67  p_Holm=0.726 
+  E1_n100         PREDICT  pdr             n=3      98.27 vs    88.05  diff  +10.22 ± 11.79  dz=+2.15  p_Holm=0.495 
+  E1_n100         PREDICT  delay_ms        n=3      14.27 vs     6.64  diff   +7.63 ± 16.18  dz=+1.17  p_Holm=1.000 
+  E1_n100         PREDICT  late_100ms_pct  n=3       0.65 vs     0.75  diff   -0.10 ±  1.15  dz=-0.22  p_Holm=1.000 
+  E1_n100         PREDICT  nrl             n=3       6.16 vs    46.40  diff  -40.23 ± 16.75  dz=-5.97  p_Holm=0.102 
+  E1_n30          PREDICT  pdr             n=3      90.24 vs    87.62  diff   +2.62 ±  5.00  dz=+1.30  p_Holm=0.495 
+  E1_n30          PREDICT  delay_ms        n=3      40.23 vs    32.61  diff   +7.62 ± 53.41  dz=+0.35  p_Holm=1.000 
+  E1_n30          PREDICT  late_100ms_pct  n=3       1.90 vs     1.23  diff   +0.68 ±  1.69  dz=+1.00  p_Holm=0.995 
+  E1_n30          PREDICT  nrl             n=3       2.16 vs     2.23  diff   -0.07 ±  0.38  dz=-0.45  p_Holm=0.726 
+  E1_n50          PREDICT  pdr             n=3      99.23 vs    95.84  diff   +3.39 ±  4.47  dz=+1.88  p_Holm=0.495 
+  E1_n50          PREDICT  delay_ms        n=3       9.33 vs     3.21  diff   +6.12 ±  8.46  dz=+1.80  p_Holm=0.896 
+  E1_n50          PREDICT  late_100ms_pct  n=3       0.47 vs     0.12  diff   +0.35 ±  0.26  dz=+3.28  p_Holm=0.326 
+  E1_n50          PREDICT  nrl             n=3       2.85 vs     5.52  diff   -2.66 ±  2.86  dz=-2.31  p_Holm=0.285 
+  E1_n80          PREDICT  pdr             n=3      99.28 vs    88.97  diff  +10.32 ±  7.04  dz=+3.64  p_Holm=0.291 
+  E1_n80          PREDICT  delay_ms        n=3      15.12 vs     4.54  diff  +10.58 ± 15.89  dz=+1.65  p_Holm=0.930 
+  E1_n80          PREDICT  late_100ms_pct  n=3       0.73 vs     0.20  diff   +0.53 ±  1.06  dz=+1.24  p_Holm=0.995 
+  E1_n80          PREDICT  nrl             n=3       4.86 vs    23.46  diff  -18.59 ±  8.31  dz=-5.56  p_Holm=0.106 
+  E2_v10          PREDICT  pdr             n=3      99.35 vs    97.09  diff   +2.26 ±  2.86  dz=+1.96  p_Holm=0.495 
+  E2_v10          PREDICT  delay_ms        n=3       5.13 vs     2.84  diff   +2.30 ±  4.89  dz=+1.17  p_Holm=1.000 
+  E2_v10          PREDICT  late_100ms_pct  n=3       0.23 vs     0.08  diff   +0.15 ±  0.27  dz=+1.38  p_Holm=0.971 
+  E2_v10          PREDICT  nrl             n=3       2.54 vs     4.80  diff   -2.26 ±  1.28  dz=-4.38  p_Holm=0.121 
+  E2_v20          PREDICT  pdr             n=3      98.30 vs    92.10  diff   +6.20 ±  6.31  dz=+2.44  p_Holm=0.495 
+  E2_v20          PREDICT  delay_ms        n=3      19.33 vs     4.35  diff  +14.98 ± 15.06  dz=+2.47  p_Holm=0.606 
+  E2_v20          PREDICT  late_100ms_pct  n=3       1.11 vs     0.16  diff   +0.96 ±  0.75  dz=+3.17  p_Holm=0.326 
+  E2_v20          PREDICT  nrl             n=3       3.15 vs     6.52  diff   -3.38 ±  1.81  dz=-4.64  p_Holm=0.121 
+  E2_v30          PREDICT  pdr             n=3      97.90 vs    88.56  diff   +9.34 ±  5.96  dz=+3.89  p_Holm=0.277 
+  E2_v30          PREDICT  delay_ms        n=3      38.87 vs     4.86  diff  +34.01 ± 15.39  dz=+5.49  p_Holm=0.152 
+  E2_v30          PREDICT  late_100ms_pct  n=3       2.16 vs     0.27  diff   +1.90 ±  0.87  dz=+5.45  p_Holm=0.133 
+  E2_v30          PREDICT  nrl             n=3       4.14 vs     8.13  diff   -3.99 ±  1.89  dz=-5.25  p_Holm=0.107 
+  E2_v5           PREDICT  pdr             n=3      99.23 vs    97.66  diff   +1.57 ±  2.55  dz=+1.53  p_Holm=0.495 
+  E2_v5           PREDICT  delay_ms        n=3       4.84 vs     2.98  diff   +1.86 ±  8.52  dz=+0.54  p_Holm=1.000 
+  E2_v5           PREDICT  late_100ms_pct  n=3       0.21 vs     0.10  diff   +0.11 ±  0.54  dz=+0.52  p_Holm=1.000 
+  E2_v5           PREDICT  nrl             n=3       2.31 vs     4.67  diff   -2.36 ±  0.85  dz=-6.93  p_Holm=0.089 
+  E3_f20          PREDICT  pdr             n=3      99.34 vs    92.89  diff   +6.45 ±  6.26  dz=+2.56  p_Holm=0.495 
+  E3_f20          PREDICT  delay_ms        n=3      13.69 vs     5.39  diff   +8.30 ±  8.79  dz=+2.35  p_Holm=0.611 
+  E3_f20          PREDICT  late_100ms_pct  n=3       0.66 vs     0.19  diff   +0.47 ±  0.46  dz=+2.52  p_Holm=0.439 
+  E3_f20          PREDICT  nrl             n=3       2.28 vs     4.71  diff   -2.42 ±  0.90  dz=-6.70  p_Holm=0.089 
+  E3_f30          PREDICT  pdr             n=3      99.35 vs    94.03  diff   +5.32 ±  1.20  dz=+11.07  p_Holm=0.038*
+  E3_f30          PREDICT  delay_ms        n=3      12.89 vs     5.07  diff   +7.82 ± 12.71  dz=+1.53  p_Holm=0.943 
+  E3_f30          PREDICT  late_100ms_pct  n=3       0.61 vs     0.16  diff   +0.45 ±  0.66  dz=+1.69  p_Holm=0.798 
+  E3_f30          PREDICT  nrl             n=3       2.06 vs     4.38  diff   -2.32 ±  0.58  dz=-9.87  p_Holm=0.048*
+  E3_f5           PREDICT  pdr             n=3      99.18 vs    96.75  diff   +2.43 ±  2.30  dz=+2.63  p_Holm=0.495 
+  E3_f5           PREDICT  delay_ms        n=3       7.89 vs     2.85  diff   +5.05 ± 16.50  dz=+0.76  p_Holm=1.000 
+  E3_f5           PREDICT  late_100ms_pct  n=3       0.54 vs     0.06  diff   +0.48 ±  0.98  dz=+1.22  p_Holm=0.995 
+  E3_f5           PREDICT  nrl             n=3       4.37 vs     7.32  diff   -2.95 ±  2.29  dz=-3.19  p_Holm=0.187 
+  E6_fading3      PREDICT  pdr             n=3      75.49 vs    55.53  diff  +19.96 ± 19.10  dz=+2.60  p_Holm=0.495 
+  E6_fading3      PREDICT  delay_ms        n=3      69.82 vs    52.11  diff  +17.71 ± 44.80  dz=+0.98  p_Holm=1.000 
+  E6_fading3      PREDICT  late_100ms_pct  n=3       8.10 vs     6.44  diff   +1.66 ±  0.40  dz=+10.35  p_Holm=0.043*
+  E6_fading3      PREDICT  nrl             n=3      15.07 vs   122.66  diff -107.58 ± 141.56  dz=-1.89  p_Holm=0.285 
+  E6_fail8        PREDICT  pdr             n=3      82.69 vs    77.49  diff   +5.21 ±  4.99  dz=+2.59  p_Holm=0.495 
+  E6_fail8        PREDICT  delay_ms        n=3      13.26 vs     4.34  diff   +8.92 ±  6.46  dz=+3.43  p_Holm=0.354 
+  E6_fail8        PREDICT  late_100ms_pct  n=3       0.75 vs     0.20  diff   +0.55 ±  0.19  dz=+7.04  p_Holm=0.087 
+  E6_fail8        PREDICT  nrl             n=3       3.38 vs     6.10  diff   -2.72 ±  2.92  dz=-2.31  p_Holm=0.285 
+
+== PMAOMDV vs AOMDV, same condition (paired difference ± 95% CI half-width) ==
+  E0              PMAOMDV  pdr             n=3      97.01 vs    99.77  diff   -2.76 ± 11.75  dz=-0.58  p_Holm=1.000 
+  E0              PMAOMDV  delay_ms        n=3       2.24 vs     2.57  diff   -0.33 ±  1.08  dz=-0.76  p_Holm=1.000 
+  E0              PMAOMDV  late_100ms_pct  n=3       0.11 vs     0.18  diff   -0.07 ±  0.19  dz=-0.92  p_Holm=1.000 
+  E0              PMAOMDV  nrl             n=3       1.99 vs     1.95  diff   +0.04 ±  0.41  dz=+0.24  p_Holm=1.000 
+  E1_n100         PMAOMDV  pdr             n=3      94.30 vs    89.29  diff   +5.01 ± 32.49  dz=+0.38  p_Holm=1.000 
+  E1_n100         PMAOMDV  delay_ms        n=3       8.16 vs    14.07  diff   -5.91 ± 10.96  dz=-1.34  p_Holm=1.000 
+  E1_n100         PMAOMDV  late_100ms_pct  n=3       0.41 vs     0.76  diff   -0.35 ±  0.57  dz=-1.53  p_Holm=1.000 
+  E1_n100         PMAOMDV  nrl             n=3       5.30 vs     5.69  diff   -0.38 ±  1.11  dz=-0.86  p_Holm=1.000 
+  E1_n30          PMAOMDV  pdr             n=3      89.28 vs    88.01  diff   +1.27 ±  6.43  dz=+0.49  p_Holm=1.000 
+  E1_n30          PMAOMDV  delay_ms        n=3      38.02 vs    53.26  diff  -15.24 ± 42.87  dz=-0.88  p_Holm=1.000 
+  E1_n30          PMAOMDV  late_100ms_pct  n=3       1.96 vs     2.49  diff   -0.53 ±  1.15  dz=-1.14  p_Holm=1.000 
+  E1_n30          PMAOMDV  nrl             n=3       1.50 vs     1.54  diff   -0.04 ±  0.04  dz=-2.77  p_Holm=0.484 
+  E1_n50          PMAOMDV  pdr             n=3      97.79 vs    97.28  diff   +0.50 ±  1.76  dz=+0.71  p_Holm=1.000 
+  E1_n50          PMAOMDV  delay_ms        n=3      10.08 vs    10.75  diff   -0.67 ± 19.73  dz=-0.08  p_Holm=1.000 
+  E1_n50          PMAOMDV  late_100ms_pct  n=3       0.73 vs     0.85  diff   -0.12 ±  0.97  dz=-0.31  p_Holm=1.000 
+  E1_n50          PMAOMDV  nrl             n=3       2.19 vs     2.24  diff   -0.06 ±  0.23  dz=-0.61  p_Holm=1.000 
+  E1_n80          PMAOMDV  pdr             n=3      92.03 vs    97.26  diff   -5.23 ±  8.79  dz=-1.48  p_Holm=0.996 
+  E1_n80          PMAOMDV  delay_ms        n=3      11.97 vs    13.17  diff   -1.20 ±  5.95  dz=-0.50  p_Holm=1.000 
+  E1_n80          PMAOMDV  late_100ms_pct  n=3       0.70 vs     0.85  diff   -0.15 ±  0.56  dz=-0.66  p_Holm=1.000 
+  E1_n80          PMAOMDV  nrl             n=3       3.99 vs     4.02  diff   -0.03 ±  0.08  dz=-1.04  p_Holm=1.000 
+  E2_v10          PMAOMDV  pdr             n=3      96.99 vs    97.37  diff   -0.38 ±  0.34  dz=-2.73  p_Holm=0.420 
+  E2_v10          PMAOMDV  delay_ms        n=3       6.04 vs     6.28  diff   -0.24 ±  2.12  dz=-0.28  p_Holm=1.000 
+  E2_v10          PMAOMDV  late_100ms_pct  n=3       0.43 vs     0.36  diff   +0.07 ±  0.06  dz=+2.92  p_Holm=0.443 
+  E2_v10          PMAOMDV  nrl             n=3       2.04 vs     2.06  diff   -0.02 ±  0.05  dz=-0.85  p_Holm=1.000 
+  E2_v20          PMAOMDV  pdr             n=3      95.96 vs    96.53  diff   -0.58 ±  0.49  dz=-2.93  p_Holm=0.403 
+  E2_v20          PMAOMDV  delay_ms        n=3      22.08 vs    19.09  diff   +2.99 ±  4.59  dz=+1.62  p_Holm=1.000 
+  E2_v20          PMAOMDV  late_100ms_pct  n=3       1.51 vs     1.29  diff   +0.22 ±  0.23  dz=+2.40  p_Holm=0.588 
+  E2_v20          PMAOMDV  nrl             n=3       2.42 vs     2.42  diff   +0.01 ±  0.15  dz=+0.09  p_Holm=1.000 
+  E2_v30          PMAOMDV  pdr             n=3      94.13 vs    95.29  diff   -1.16 ±  1.52  dz=-1.89  p_Holm=0.737 
+  E2_v30          PMAOMDV  delay_ms        n=3      37.78 vs    34.24  diff   +3.54 ± 15.69  dz=+0.56  p_Holm=1.000 
+  E2_v30          PMAOMDV  late_100ms_pct  n=3       2.41 vs     2.40  diff   +0.01 ±  0.97  dz=+0.03  p_Holm=1.000 
+  E2_v30          PMAOMDV  nrl             n=3       2.97 vs     2.94  diff   +0.03 ±  0.31  dz=+0.24  p_Holm=1.000 
+  E2_v5           PMAOMDV  pdr             n=3      98.31 vs    95.66  diff   +2.65 ± 13.49  dz=+0.49  p_Holm=1.000 
+  E2_v5           PMAOMDV  delay_ms        n=3       6.20 vs     7.13  diff   -0.93 ±  8.27  dz=-0.28  p_Holm=1.000 
+  E2_v5           PMAOMDV  late_100ms_pct  n=3       0.32 vs     0.41  diff   -0.09 ±  0.59  dz=-0.36  p_Holm=1.000 
+  E2_v5           PMAOMDV  nrl             n=3       1.92 vs     2.01  diff   -0.09 ±  0.25  dz=-0.90  p_Holm=1.000 
+  E3_f20          PMAOMDV  pdr             n=3      97.55 vs    97.04  diff   +0.50 ±  2.25  dz=+0.55  p_Holm=1.000 
+  E3_f20          PMAOMDV  delay_ms        n=3      15.47 vs    14.10  diff   +1.37 ±  0.55  dz=+6.16  p_Holm=0.104 
+  E3_f20          PMAOMDV  late_100ms_pct  n=3       0.90 vs     0.82  diff   +0.08 ±  0.14  dz=+1.42  p_Holm=1.000 
+  E3_f20          PMAOMDV  nrl             n=3       1.58 vs     1.57  diff   +0.00 ±  0.14  dz=+0.07  p_Holm=1.000 
+  E3_f30          PMAOMDV  pdr             n=3      97.66 vs    97.88  diff   -0.22 ±  0.06  dz=-9.63  p_Holm=0.043*
+  E3_f30          PMAOMDV  delay_ms        n=3      11.72 vs    13.21  diff   -1.49 ±  5.88  dz=-0.63  p_Holm=1.000 
+  E3_f30          PMAOMDV  late_100ms_pct  n=3       0.65 vs     0.73  diff   -0.07 ±  0.34  dz=-0.53  p_Holm=1.000 
+  E3_f30          PMAOMDV  nrl             n=3       1.29 vs     1.32  diff   -0.04 ±  0.03  dz=-2.79  p_Holm=0.484 
+  E3_f5           PMAOMDV  pdr             n=3      94.18 vs    90.88  diff   +3.30 ± 12.86  dz=+0.64  p_Holm=1.000 
+  E3_f5           PMAOMDV  delay_ms        n=3      13.67 vs    11.10  diff   +2.57 ± 13.54  dz=+0.47  p_Holm=1.000 
+  E3_f5           PMAOMDV  late_100ms_pct  n=3       1.06 vs     0.72  diff   +0.35 ±  0.84  dz=+1.03  p_Holm=1.000 
+  E3_f5           PMAOMDV  nrl             n=3       3.76 vs     3.94  diff   -0.18 ±  0.39  dz=-1.12  p_Holm=1.000 
+
+== Variants vs the baseline configuration E1_n50 ==
+  E4_range450     PREDICT  pdr             n=3      98.80 vs    99.23  diff   -0.42 ±  0.47  dz=-2.20  p_Holm=0.626 
+  E4_range450     PREDICT  late_100ms_pct  n=3       0.86 vs     0.47  diff   +0.39 ±  0.20  dz=+4.79  p_Holm=0.214 
+  E4_range450     PREDICT  nrl             n=3       4.40 vs     2.85  diff   +1.55 ±  1.08  dz=+3.57  p_Holm=0.328 
+  E4_range500     PREDICT  pdr             n=3      99.02 vs    99.23  diff   -0.21 ±  0.11  dz=-4.73  p_Holm=0.204 
+  E4_range500     PREDICT  late_100ms_pct  n=3       0.61 vs     0.47  diff   +0.14 ±  0.76  dz=+0.47  p_Holm=1.000 
+  E4_range500     PREDICT  nrl             n=3       3.74 vs     2.85  diff   +0.89 ±  1.04  dz=+2.12  p_Holm=0.669 
+  E4_range650     PREDICT  pdr             n=3      98.07 vs    99.23  diff   -1.15 ±  1.23  dz=-2.33  p_Holm=0.621 
+  E4_range650     PREDICT  late_100ms_pct  n=3       0.60 vs     0.47  diff   +0.14 ±  0.69  dz=+0.49  p_Holm=1.000 
+  E4_range650     PREDICT  nrl             n=3       2.30 vs     2.85  diff   -0.56 ±  0.17  dz=-8.00  p_Holm=0.072 
+  E4_warn1        PREDICT  pdr             n=3      99.28 vs    99.23  diff   +0.05 ±  0.08  dz=+1.66  p_Holm=0.920 
+  E4_warn1        PREDICT  late_100ms_pct  n=3       0.63 vs     0.47  diff   +0.17 ±  0.33  dz=+1.25  p_Holm=0.983 
+  E4_warn1        PREDICT  nrl             n=3       2.82 vs     2.85  diff   -0.03 ±  0.13  dz=-0.56  p_Holm=1.000 
+  E4_warn3        PREDICT  pdr             n=3      99.17 vs    99.23  diff   -0.05 ±  0.24  dz=-0.55  p_Holm=1.000 
+  E4_warn3        PREDICT  late_100ms_pct  n=3       0.63 vs     0.47  diff   +0.17 ±  0.24  dz=+1.72  p_Holm=0.970 
+  E4_warn3        PREDICT  nrl             n=3       2.96 vs     2.85  diff   +0.11 ±  0.50  dz=+0.55  p_Holm=1.000 
+  E4_warn4        PREDICT  pdr             n=3      99.20 vs    99.23  diff   -0.02 ±  0.55  dz=-0.09  p_Holm=1.000 
+  E4_warn4        PREDICT  late_100ms_pct  n=3       0.56 vs     0.47  diff   +0.10 ±  0.17  dz=+1.37  p_Holm=0.983 
+  E4_warn4        PREDICT  nrl             n=3       2.88 vs     2.85  diff   +0.03 ±  0.06  dz=+1.15  p_Holm=1.000 
+  E5_nofilter     PREDICT  pdr             n=3      98.86 vs    99.23  diff   -0.37 ±  0.76  dz=-1.20  p_Holm=1.000 
+  E5_nofilter     PREDICT  late_100ms_pct  n=3       0.86 vs     0.47  diff   +0.39 ±  0.31  dz=+3.07  p_Holm=0.438 
+  E5_nofilter     PREDICT  nrl             n=3       4.02 vs     2.85  diff   +1.17 ±  1.84  dz=+1.58  p_Holm=0.897 
+  E5_noproactive  PREDICT  pdr             n=3      96.37 vs    99.23  diff   -2.86 ±  5.10  dz=-1.39  p_Holm=1.000 
+  E5_noproactive  PREDICT  late_100ms_pct  n=3       0.89 vs     0.47  diff   +0.42 ±  0.66  dz=+1.58  p_Holm=0.981 
+  E5_noproactive  PREDICT  nrl             n=3       2.30 vs     2.85  diff   -0.55 ±  0.13  dz=-10.86  p_Holm=0.042*
+  E5_nosalvage    AOMDV    pdr             n=3      96.71 vs    97.28  diff   -0.57 ±  2.29  dz=-0.62  p_Holm=0.395 
+  E5_nosalvage    AOMDV    late_100ms_pct  n=3       0.85 vs     0.85  diff   +0.00 ±  1.05  dz=+0.00  p_Holm=1.000 
+  E5_nosalvage    AOMDV    nrl             n=3       2.27 vs     2.24  diff   +0.03 ±  0.22  dz=+0.29  p_Holm=0.666 
+  E5_nosalvage    PREDICT  pdr             n=3      99.11 vs    99.23  diff   -0.11 ±  0.48  dz=-0.57  p_Holm=1.000 
+  E5_nosalvage    PREDICT  late_100ms_pct  n=3       0.66 vs     0.47  diff   +0.19 ±  0.11  dz=+4.19  p_Holm=0.258 
+  E5_nosalvage    PREDICT  nrl             n=3       2.91 vs     2.85  diff   +0.06 ±  0.32  dz=+0.44  p_Holm=1.000 
+  E5_nowarning    PREDICT  pdr             n=3      99.00 vs    99.23  diff   -0.22 ±  0.11  dz=-5.00  p_Holm=0.196 
+  E5_nowarning    PREDICT  late_100ms_pct  n=3       0.47 vs     0.47  diff   +0.00 ±  0.30  dz=+0.03  p_Holm=1.000 
+  E5_nowarning    PREDICT  nrl             n=3       2.59 vs     2.85  diff   -0.27 ±  0.39  dz=-1.70  p_Holm=0.886 
+  E6_fading3      AODV     pdr             n=3      55.53 vs    95.84  diff  -40.31 ± 27.82  dz=-3.60  p_Holm=0.043*
+  E6_fading3      AODV     late_100ms_pct  n=3       6.44 vs     0.12  diff   +6.32 ±  9.75  dz=+1.61  p_Holm=0.216 
+  E6_fading3      AODV     nrl             n=3     122.66 vs     5.52  diff +117.14 ± 150.92  dz=+1.93  p_Holm=0.158 
+  E6_fading3      AOMDV    pdr             n=3      70.66 vs    97.28  diff  -26.63 ± 24.31  dz=-2.72  p_Holm=0.103 
+  E6_fading3      AOMDV    late_100ms_pct  n=3       7.85 vs     0.85  diff   +7.00 ±  8.78  dz=+1.98  p_Holm=0.226 
+  E6_fading3      AOMDV    nrl             n=3      11.07 vs     2.24  diff   +8.83 ±  8.03  dz=+2.73  p_Holm=0.126 
+  E6_fading3      PREDICT  pdr             n=3      75.49 vs    99.23  diff  -23.73 ± 17.65  dz=-3.34  p_Holm=0.372 
+  E6_fading3      PREDICT  late_100ms_pct  n=3       8.10 vs     0.47  diff   +7.63 ±  9.53  dz=+1.99  p_Holm=0.824 
+  E6_fading3      PREDICT  nrl             n=3      15.07 vs     2.85  diff  +12.22 ± 12.42  dz=+2.44  p_Holm=0.567 /home/letronghien/.local/lib/python3.12/site-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+  warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+
+  E6_fail8        AODV     pdr             n=3      77.49 vs    95.84  diff  -18.35 ± 11.77  dz=-3.87  p_Holm=0.043*
+  E6_fail8        AODV     late_100ms_pct  n=3       0.20 vs     0.12  diff   +0.07 ±  0.20  dz=+0.91  p_Holm=0.254 
+  E6_fail8        AODV     nrl             n=3       6.10 vs     5.52  diff   +0.58 ±  2.22  dz=+0.66  p_Holm=0.374 
+  E6_fail8        AOMDV    pdr             n=3      81.68 vs    97.28  diff  -15.60 ± 12.74  dz=-3.04  p_Holm=0.103 
+  E6_fail8        AOMDV    late_100ms_pct  n=3       0.99 vs     0.85  diff   +0.14 ±  1.50  dz=+0.23  p_Holm=1.000 
+  E6_fail8        AOMDV    nrl             n=3       2.63 vs     2.24  diff   +0.38 ±  0.65  dz=+1.47  p_Holm=0.252 
+  E6_fail8        PREDICT  pdr             n=3      82.69 vs    99.23  diff  -16.53 ± 12.66  dz=-3.24  p_Holm=0.372 
+  E6_fail8        PREDICT  late_100ms_pct  n=3       0.75 vs     0.47  diff   +0.28 ±  0.26  dz=+2.71  p_Holm=0.512 
+  E6_fail8        PREDICT  nrl             n=3       3.38 vs     2.85  diff   +0.53 ±  0.44  dz=+3.01  p_Holm=0.418 
+  E6_gps10        PREDICT  pdr             n=3      99.25 vs    99.23  diff   +0.02 ±  0.05  dz=+1.12  p_Holm=1.000 
+  E6_gps10        PREDICT  late_100ms_pct  n=3       0.50 vs     0.47  diff   +0.03 ±  0.41  dz=+0.20  p_Holm=1.000 
+  E6_gps10        PREDICT  nrl             n=3       2.95 vs     2.85  diff   +0.10 ±  0.53  dz=+0.45  p_Holm=1.000 
+  E6_gps20        PREDICT  pdr             n=3      99.20 vs    99.23  diff   -0.03 ±  0.20  dz=-0.33  p_Holm=1.000 
+  E6_gps20        PREDICT  late_100ms_pct  n=3       0.65 vs     0.47  diff   +0.18 ±  0.28  dz=+1.60  p_Holm=0.981 
+  E6_gps20        PREDICT  nrl             n=3       3.29 vs     2.85  diff   +0.43 ±  0.82  dz=+1.31  p_Holm=1.000 
+  E6_gps5         PREDICT  pdr             n=3      99.21 vs    99.23  diff   -0.01 ±  0.21  dz=-0.14  p_Holm=1.000 
+  E6_gps5         PREDICT  late_100ms_pct  n=3       0.53 vs     0.47  diff   +0.07 ±  0.26  dz=+0.63  p_Holm=1.000 
+  E6_gps5         PREDICT  nrl             n=3       2.85 vs     2.85  diff   -0.00 ±  0.19  dz=-0.03  p_Holm=1.000 
+
+Wrote summary.csv, comparisons.csv and figures to results/pilot
