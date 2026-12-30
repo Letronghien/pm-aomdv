@@ -229,6 +229,8 @@ RoutingProtocol::RoutingProtocol()
       m_maxPaths(3),
       m_maxHopDiff(1),
       m_enableSalvage(true),
+      m_signalThreshold(-81.0),
+      m_signalCount(3),
       m_enableProactive(true),
       m_enableWarning(true),
       m_warnTime(Seconds(2)),
@@ -409,7 +411,19 @@ RoutingProtocol::GetTypeId()
                                           SEL_PFM,
                                           "pfm",
                                           SEL_PREDICTIVE,
-                                          "predictive"))
+                                          "predictive",
+                                          SEL_SIGNAL,
+                                          "signal"))
+            .AddAttribute("SignalThreshold",
+                          "Signal mode: a link is ending below this received power (dBm).",
+                          DoubleValue(-81.0),
+                          MakeDoubleAccessor(&RoutingProtocol::m_signalThreshold),
+                          MakeDoubleChecker<double>())
+            .AddAttribute("SignalCount",
+                          "Signal mode: consecutive weak frames required to mark a link as ending.",
+                          UintegerValue(3),
+                          MakeUintegerAccessor(&RoutingProtocol::m_signalCount),
+                          MakeUintegerChecker<uint32_t>(1))
             .AddAttribute("PositionError",
                           "Standard deviation of the GPS position error per axis in metres.",
                           DoubleValue(0),
@@ -607,6 +621,12 @@ RoutingProtocol::LearnKinematics(Ipv4Address nb, const LltExtension& e)
 double
 RoutingProtocol::LinkLifetime(Ipv4Address nb) const
 {
+    if (m_selMode == SEL_SIGNAL)
+    {
+        // no time estimate: a link is either ending or not
+        const Signal* sig = FindSignal(nb);
+        return (sig && sig->weak >= m_signalCount) ? 0.0 : m_lMax;
+    }
     auto k = m_kinematics.find(nb);
     if (k == m_kinematics.end())
     {
@@ -637,6 +657,54 @@ RoutingProtocol::LinkLifetime(Ipv4Address nb) const
     // c <= 0, hence the discriminant is non-negative and exactly one root is >= 0
     double t = (-b + std::sqrt(b * b - 4 * a * c)) / (2 * a);
     return std::max(0.0, std::min(t, m_lMax));
+}
+
+const RoutingProtocol::Signal*
+RoutingProtocol::FindSignal(Ipv4Address nb) const
+{
+    Ptr<Ipv4L3Protocol> l3 = m_ipv4->GetObject<Ipv4L3Protocol>();
+    for (uint32_t i = 1; i < m_ipv4->GetNInterfaces(); ++i)
+    {
+        Ptr<ArpCache> arp = l3->GetInterface(i)->GetArpCache();
+        ArpCache::Entry* e = arp ? arp->Lookup(nb) : nullptr;
+        if (e && !e->IsExpired() && (e->IsAlive() || e->IsPermanent()))
+        {
+            auto s = m_signal.find(Mac48Address::ConvertFrom(e->GetMacAddress()));
+            return s == m_signal.end() ? nullptr : &s->second;
+        }
+    }
+    return nullptr;
+}
+
+bool
+RoutingProtocol::IsLinkAdmitted(Ipv4Address nb) const
+{
+    if (m_selMode == SEL_SIGNAL)
+    {
+        // the power of the request itself decides (it is the latest frame from nb)
+        const Signal* sig = FindSignal(nb);
+        return m_minLinkLlt.IsZero() || !sig || sig->last >= m_signalThreshold;
+    }
+    return LinkLifetime(nb) >= m_minLinkLlt.GetSeconds();
+}
+
+void
+RoutingProtocol::SniffRx(Ptr<const Packet> packet,
+                         uint16_t freq,
+                         WifiTxVector tx,
+                         MpduInfo mpdu,
+                         SignalNoiseDbm sn,
+                         uint16_t staId)
+{
+    WifiMacHeader hdr;
+    packet->PeekHeader(hdr);
+    if (!hdr.IsData())
+    {
+        return; // acknowledgements do not carry the address of their transmitter
+    }
+    Signal& s = m_signal[hdr.GetAddr2()];
+    s.last = sn.signal;
+    s.weak = sn.signal < m_signalThreshold ? s.weak + 1 : 0;
 }
 
 double
@@ -683,7 +751,7 @@ RoutingProtocol::SelectPath(const RoutingTableEntry& rt, Ipv4Address exclude, bo
     }
     else if (cand.size() > 1)
     {
-        if (UsesLlt())
+        if (UsesLlt() || IsPreemptive())
         {
             for (int i : cand)
             {
@@ -710,6 +778,7 @@ RoutingProtocol::SelectPath(const RoutingTableEntry& rt, Ipv4Address exclude, bo
             sel = cand[best];
             break;
         }
+        case SEL_SIGNAL:
         case SEL_PREDICTIVE: {
             // shortest path that is not ending; if all are ending, the one that lasts longest
             double warn = m_warnTime.GetSeconds();
@@ -985,7 +1054,7 @@ RoutingProtocol::RouteOutput(Ptr<Packet> p,
         }
         RefreshPath(dst, nextHop);
         UpdateRouteLifeTime(nextHop, m_activeRouteTimeout);
-        if (m_selMode == SEL_PREDICTIVE && nextHop != dst)
+        if (IsPreemptive() && nextHop != dst)
         {
             MaybeDiscoverEarly(dst, PathLifetime(rt.GetPaths()[sel]));
         }
@@ -1210,7 +1279,7 @@ RoutingProtocol::Forwarding(Ptr<const Packet> p,
                 m_nb.Update(toOrigin.GetNextHop(), m_activeRouteTimeout);
             }
 
-            if (m_selMode == SEL_PREDICTIVE && m_enableWarning)
+            if (IsPreemptive() && m_enableWarning)
             {
                 double residual = LinkLifetime(nextHop);
                 if (residual < m_warnTime.GetSeconds())
@@ -1330,6 +1399,11 @@ RoutingProtocol::NotifyInterfaceUp(uint32_t i)
         return;
     }
 
+    if (m_selMode == SEL_SIGNAL)
+    {
+        wifi->GetPhy()->TraceConnectWithoutContext("MonitorSnifferRx",
+                                                   MakeCallback(&RoutingProtocol::SniffRx, this));
+    }
     mac->TraceConnectWithoutContext("DroppedMpdu",
                                     MakeCallback(&RoutingProtocol::NotifyTxError, this));
 }
@@ -1798,7 +1872,10 @@ RoutingProtocol::SendProactiveRequest(Ipv4Address dst, uint16_t hops)
     rreqHeader.SetOriginSeqno(m_seqNo);
     m_requestId++;
     rreqHeader.SetId(m_requestId);
-    rreqHeader.SetExtension(MakeExtension(m_lMax));
+    if (UsesLlt())
+    {
+        rreqHeader.SetExtension(MakeExtension(m_lMax));
+    }
     m_stats.rreqOriginated++;
     m_stats.proactiveRreq++;
     BroadcastRequest(rreqHeader, std::min<uint16_t>(hops + m_ttlIncrement, m_netDiameter));
@@ -1838,7 +1915,7 @@ RoutingProtocol::RecvWarning(Ptr<Packet> p, Ipv4Address sender)
     WarningHeader w;
     p->RemoveHeader(w);
     RoutingTableEntry rt;
-    if (m_selMode != SEL_PREDICTIVE || !m_routingTable.LookupValidRoute(w.m_dst, rt))
+    if (!IsPreemptive() || !m_routingTable.LookupValidRoute(w.m_dst, rt))
     {
         return;
     }
@@ -2006,7 +2083,7 @@ RoutingProtocol::RecvRequest(Ptr<Packet> p, Ipv4Address receiver, Ipv4Address sr
     m_nb.Update(src, Time(m_allowedHelloLoss * m_helloInterval));
 
     // A proactive request looks for a route that lasts: copies over ending links do not count
-    if (rreqHeader.IsProactive() && LinkLifetime(src) < m_minLinkLlt.GetSeconds())
+    if (rreqHeader.IsProactive() && !IsLinkAdmitted(src))
     {
         return;
     }

@@ -36,6 +36,8 @@
 #include "ns3/ipv4-interface.h"
 #include "ns3/ipv4-l3-protocol.h"
 #include "ns3/ipv4-routing-protocol.h"
+#include "ns3/mac48-address.h"
+#include "ns3/wifi-phy.h"
 #include "ns3/node.h"
 #include "ns3/output-stream-wrapper.h"
 #include "ns3/random-variable-stream.h"
@@ -62,6 +64,7 @@ enum SelectionMode
     SEL_RANDOM = 2, //!< uniform random path
     SEL_PFM = 3,    //!< roulette wheel weighted by the probabilistic freshness metric (PM-AOMDV)
     SEL_PREDICTIVE = 4, //!< shortest path among those that outlive the warning time
+    SEL_SIGNAL = 5,     //!< as SEL_PREDICTIVE, but a link is ending when its received power is low
 };
 
 /// Counters describing how often a selection decision existed at all
@@ -380,6 +383,50 @@ class RoutingProtocol : public Ipv4RoutingProtocol
         return m_selMode == SEL_MAXLLT || m_selMode == SEL_PFM ||
                m_selMode == SEL_PREDICTIVE;
     }
+
+    /// \return true for the modes with predictive route maintenance
+    bool IsPreemptive() const
+    {
+        return m_selMode == SEL_PREDICTIVE || m_selMode == SEL_SIGNAL;
+    }
+
+    /**
+     * Admission rule for early requests
+     * \param nb the neighbour that transmitted the request
+     * \return true if the link to nb may become part of a new route
+     */
+    bool IsLinkAdmitted(Ipv4Address nb) const;
+    /**
+     * Wi-Fi monitor trace sink: remember the power received from each neighbour
+     * \param packet the frame
+     * \param freq channel frequency
+     * \param tx transmission parameters
+     * \param mpdu A-MPDU information
+     * \param sn signal and noise power (dBm)
+     * \param staId station id
+     */
+    void SniffRx(Ptr<const Packet> packet,
+                 uint16_t freq,
+                 WifiTxVector tx,
+                 MpduInfo mpdu,
+                 SignalNoiseDbm sn,
+                 uint16_t staId);
+
+    /// Received power of a neighbour
+    struct Signal
+    {
+        double last{0};      ///< power of the latest frame (dBm)
+        uint32_t weak{0};    ///< number of consecutive frames below the threshold
+    };
+
+    std::map<Mac48Address, Signal> m_signal; ///< received power per transmitter
+    double m_signalThreshold;                ///< preemptive power threshold (dBm)
+    uint32_t m_signalCount;                  ///< consecutive weak frames that mark a link as ending
+    /**
+     * \param nb the neighbour
+     * \return its signal record or nullptr
+     */
+    const Signal* FindSignal(Ipv4Address nb) const;
 
     /**
      * \param origin RREQ originator

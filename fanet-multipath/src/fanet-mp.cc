@@ -277,6 +277,7 @@ main(int argc, char* argv[])
     bool proactive = true;
     bool warning = true;
     double warnTime = 2;
+    double sigDist = 520;
     double posError = 0;
     double velError = 0;
     double nakagami = 0;
@@ -284,7 +285,7 @@ main(int argc, char* argv[])
     bool checkLoops = false;
 
     CommandLine cmd(__FILE__);
-    cmd.AddValue("protocol", "AODV|AOMDV|PMAOMDV|MAXLLT|RANDOM|PREDICT", protocol);
+    cmd.AddValue("protocol", "AODV|AOMDV|PMAOMDV|MAXLLT|RANDOM|PREDICT|SIGNAL", protocol);
     cmd.AddValue("tag", "experiment tag", tag);
     cmd.AddValue("out", "CSV file (one line is appended)", out);
     cmd.AddValue("nNodes", "number of UAVs", nNodes);
@@ -310,6 +311,7 @@ main(int argc, char* argv[])
     cmd.AddValue("posError", "GPS position error per axis, std (m)", posError);
     cmd.AddValue("velError", "GPS velocity error per axis, std (m/s)", velError);
     cmd.AddValue("nakagami", "Nakagami fading parameter m (0: no fading)", nakagami);
+    cmd.AddValue("sigDist", "SIGNAL: free-space distance that defines the power threshold (m)", sigDist);
     cmd.AddValue("proactive", "PREDICT: early route discovery", proactive);
     cmd.AddValue("warning", "PREDICT: early warnings by relays", warning);
     cmd.AddValue("warnTime", "PREDICT: warning time (s)", warnTime);
@@ -407,6 +409,7 @@ main(int argc, char* argv[])
                            : protocol == "MAXLLT"  ? "maxllt"
                            : protocol == "RANDOM"  ? "random"
                            : protocol == "PREDICT" ? "predictive"
+                           : protocol == "SIGNAL"  ? "signal"
                                                    : "";
         NS_ABORT_MSG_IF(mode.empty(), "unknown protocol " << protocol);
         mp.Set("SelMode", StringValue(mode));
@@ -419,6 +422,9 @@ main(int argc, char* argv[])
         mp.Set("EnableSalvage", BooleanValue(salvage));
         mp.Set("PositionError", DoubleValue(posError));
         mp.Set("VelocityError", DoubleValue(velError));
+        // Friis: received power at sigDist for 20 dBm at 5.15 GHz
+        mp.Set("SignalThreshold",
+               DoubleValue(20 + 20 * std::log10(299792458.0 / 5.15e9 / (4 * M_PI * sigDist))));
         mp.Set("EnableProactive", BooleanValue(proactive));
         mp.Set("EnableWarning", BooleanValue(warning));
         mp.Set("WarnTime", TimeValue(Seconds(warnTime)));
@@ -551,7 +557,7 @@ main(int argc, char* argv[])
         "throughput_kbps,ctrl_pkts,ctrl_bytes,nrl,nrl_bytes,rreq,rrep,rerr,ack,hello,hops,ttl_drops,"
         "dup_rx,paths_mean,multi_frac,not_shortest_frac,not_freshest_frac,llt_chosen,salvaged,"
         "proactive,warning,warnTime,minLinkLlt,rreq_orig,rreq_proactive,warnings,rwarn,switched,"
-        "delay_p99_ms,late_100ms_pct,posError,velError,nakagami";
+        "delay_p99_ms,late_100ms_pct,posError,velError,nakagami,sigDist";
     std::ostringstream row;
     row << protocol << ',' << tag << ',' << seed << ',' << nNodes << ',' << speed << ',' << nFlows
         << ',' << nFailed << ',' << alpha << ',' << area << ',' << lambda << ',' << beta << ','
@@ -574,7 +580,7 @@ main(int argc, char* argv[])
                       std::upper_bound(g_delays.begin(), g_delays.end(), 100.0)) /
                      rx
                : 0)
-        << ',' << posError << ',' << velError << ',' << nakagami;
+        << ',' << posError << ',' << velError << ',' << nakagami << ',' << sigDist;
 
     if (out == "-")
     {

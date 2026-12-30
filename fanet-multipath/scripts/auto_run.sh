@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Everything on the VM: simulate -> analyse -> compress -> push to git -> POWER OFF.
-#   bash scripts/auto_run.sh pilot|full [--keep-on]
+#   bash scripts/auto_run.sh pilot|full|extra [--keep-on]
 # --keep-on: do not power off at the end.
 # The VM also powers off after an error (to save cost); data stay on disk and the same command resumes.
 # The power-off can be cancelled for 2 minutes; the script prints how.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 MODE="${1:-}"; KEEP="${2:-}"
-case "$MODE" in pilot|full) ;; *) echo "Usage: auto_run.sh pilot|full [--keep-on]"; exit 1;; esac
+case "$MODE" in pilot|full|extra) ;; *) echo "Usage: auto_run.sh pilot|full|extra [--keep-on]"; exit 1;; esac
 case "$KEEP" in ""|--keep-on) ;; *) echo "Unknown option: $KEEP"; exit 1;; esac
 
 # Print a power-off command that works without a password. Nothing is powered off here.

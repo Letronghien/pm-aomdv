@@ -2,17 +2,18 @@
 # Run the simulation campaign. After an interruption repeat the same command: finished runs are skipped.
 #   bash scripts/run_campaign.sh pilot      # 3 seeds
 #   bash scripts/run_campaign.sh full       # 30 seeds
+#   bash scripts/run_campaign.sh extra      # 30 seeds: signal-strength baseline and single-path variants
 #   bash scripts/run_campaign.sh status
 #   JOBS=7 SEEDS=30 bash scripts/run_campaign.sh full
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 MODE="${1:-pilot}"
 if [ "$MODE" = status ]; then
-  for m in pilot full; do d="$HERE/results/$m"
-    if [ -f "$d/jobs.txt" ]; then echo "$m: $(find "$d/runs" -name '*.csv' | wc -l) / $(wc -l < "$d/jobs.txt") runs done, $(find "$d/runs" -name '*.err' -size +0 | wc -l) error files"; fi
+  for m in pilot full extra; do d="$HERE/results/$m"
+    if [ -f "$d/jobs.txt" ]; then echo "$m: $( { find "$d/runs" -name '*.csv' 2>/dev/null || true; } | wc -l) / $(wc -l < "$d/jobs.txt") runs done, $( { find "$d/runs" -name '*.err' -size +0 2>/dev/null || true; } | wc -l) error files"; fi
   done; exit 0
 fi
-case "$MODE" in pilot) S=3;; full) S=30;; *) echo "Usage: pilot | full | status"; exit 1;; esac
+case "$MODE" in pilot) S=3;; full|extra) S=30;; *) echo "Usage: pilot | full | extra | status"; exit 1;; esac
 SEEDS="${SEEDS:-$S}"
 JOBS="${JOBS:-$(( $(nproc) > 1 ? $(nproc) - 1 : 1 ))}"
 OUT="${OUT:-$HERE/results/$MODE}"
@@ -60,7 +61,26 @@ gen() {
     for p in $CORE; do j E6_fading3 $p --nakagami=3; j E6_fail8 $p --nFailed=8; done
   done
 }
-gen > "$OUT/jobs.txt"
+gen_extra() {
+  # Same conditions and seeds as "full", so that the runs can be paired with it.
+  local s n v f
+  for s in $(seq 1 "$SEEDS"); do
+    j() { local tag=$1 p=$2; shift 2; set -- "${tag}__${p}__s${s}" "--tag=$tag" "--protocol=$p" "--seed=$s" "$@"; echo "$*"; }
+    j E0 SIGNAL --nNodes=20 --speed=5 --nFlows=3 --area=1200
+    for n in 30 50 80 100; do j E1_n$n SIGNAL --nNodes=$n --speed=15 --nFlows=10; done
+    for v in 5 10 20 30; do j E2_v$v SIGNAL --speed=$v; done
+    for f in 5 20 30; do j E3_f$f SIGNAL --nFlows=$f; done
+    j E6_fading3 SIGNAL --nakagami=3
+    j E6_fail8 SIGNAL --nFailed=8
+    # E7: one path per destination
+    for p in AOMDV PREDICT; do j E7_single_n50 $p --maxPaths=1; j E7_single_v30 $p --speed=30 --maxPaths=1; done
+    # E8: sensitivity of the signal threshold, given as free-space distance
+    for d in 460 490 550; do j E8_sig$d SIGNAL --sigDist=$d; done
+    # link check: must reproduce the runs of "full" exactly
+    if [ "$s" -le 3 ]; then for p in AOMDV PREDICT; do j E1_n50 $p --nNodes=50 --speed=15 --nFlows=10; done; fi
+  done
+}
+if [ "$MODE" = extra ]; then gen_extra > "$OUT/jobs.txt"; else gen > "$OUT/jobs.txt"; fi
 one() {
   local name=$1; shift
   local f="$OUT/runs/$name.csv"

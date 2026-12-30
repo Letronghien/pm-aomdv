@@ -59,6 +59,7 @@ python3 scripts/analyze.py results/full/all_runs.csv
 | PMAOMDV | roulette wheel with weights exp(-λ(1 - LLT/l_max)) / hop^β |
 | MAXLLT | multipath, largest link lifetime (LLT) first |
 | RANDOM | multipath, uniformly random |
+| SIGNAL | as PREDICT, but a link is ending when the received power is below a threshold (preemptive routing after Goff et al.); no position data |
 | **PREDICT** | **predictive multipath, see below** |
 
 ### PREDICT
@@ -81,6 +82,8 @@ Preemptive routing is an established idea in the literature. A paper must compar
 | E4 | `warnTime` 1, 3, 4 s; R_s 450, 500, 650 m |
 | E5 | without early discovery, warnings, link filter or salvaging |
 | E6 | GPS error 5, 10, 20 m; Nakagami fading m=3; 8 failed nodes |
+
+`extra` adds the SIGNAL baseline for E0-E3 and E6, E7 (one path per destination) and E8 (signal threshold). It uses the seeds of `full`, so the two result sets can be paired.
 
 Baseline: 50 nodes, 15 m/s, 10 flows, 2000 × 2000 × 200 m, 300 s. Evaluation seeds are 1-30. **Parameters were chosen on seeds from 1001 upwards** (`dev/`), never on evaluation seeds.
 

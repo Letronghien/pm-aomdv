@@ -21,9 +21,9 @@ METRICS = {
     "nrl": "NRL (packets/packet)",
     "nrl_bytes": "NRL (bytes/byte)",
 }
-NAMES = {"AODV": "AODV", "AOMDV": "AOMDV", "PMAOMDV": "PM-AOMDV", "MAXLLT": "Max-LLT", "RANDOM": "Random", "PREDICT": "Predictive (proposed)"}
-COLOR = {"AODV": "#4477AA", "AOMDV": "#EE6677", "PMAOMDV": "#228833", "MAXLLT": "#CCBB44", "RANDOM": "#AA3377", "PREDICT": "#222222"}
-MARK = {"AODV": "o", "AOMDV": "s", "PMAOMDV": "^", "MAXLLT": "D", "RANDOM": "v", "PREDICT": "*"}
+NAMES = {"AODV": "AODV", "AOMDV": "AOMDV", "PMAOMDV": "PM-AOMDV", "MAXLLT": "Max-LLT", "RANDOM": "Random", "PREDICT": "Predictive (proposed)", "SIGNAL": "Signal-preemptive"}
+COLOR = {"AODV": "#4477AA", "AOMDV": "#EE6677", "PMAOMDV": "#228833", "MAXLLT": "#CCBB44", "RANDOM": "#AA3377", "PREDICT": "#222222", "SIGNAL": "#66CCEE"}
+MARK = {"AODV": "o", "AOMDV": "s", "PMAOMDV": "^", "MAXLLT": "D", "RANDOM": "v", "PREDICT": "*", "SIGNAL": "P"}
 
 
 def half_ci(x):
@@ -102,7 +102,7 @@ def main():
     comps = []
     for tag in sorted(df.tag.unique()):
         ps = set(df[df.tag == tag].protocol)
-        for a, b in [("PREDICT", "AOMDV"), ("PREDICT", "AODV"), ("PREDICT", "PMAOMDV"), ("PREDICT", "MAXLLT"), ("AOMDV", "AODV"), ("PMAOMDV", "AOMDV"), ("MAXLLT", "AOMDV")]:
+        for a, b in [("PREDICT", "AOMDV"), ("PREDICT", "AODV"), ("PREDICT", "PMAOMDV"), ("PREDICT", "MAXLLT"), ("PREDICT", "SIGNAL"), ("SIGNAL", "AOMDV"), ("AOMDV", "AODV"), ("PMAOMDV", "AOMDV"), ("MAXLLT", "AOMDV")]:
             if {a, b} <= ps:
                 comps += [compare(df, tag, a, tag, b, m) for m in METRICS]
         if tag[:3] in ("E4_", "E5_", "E6_"):

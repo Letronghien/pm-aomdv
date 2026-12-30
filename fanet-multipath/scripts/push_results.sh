@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Push merged results to git:  bash scripts/push_results.sh pilot|full
+# Push merged results to git:  bash scripts/push_results.sh pilot|full|extra
 set -euo pipefail
 cd "$(dirname "$0")/.."
-MODE="${1:?Usage: push_results.sh pilot|full}"
+MODE="${1:?Usage: push_results.sh pilot|full|extra}"
 D="results/$MODE"
 [ -f "$D/all_runs.csv" ] || { echo "$D/all_runs.csv is missing: the campaign has not finished"; exit 1; }
 git config user.name >/dev/null || git config user.name "Le Trong Hien"
