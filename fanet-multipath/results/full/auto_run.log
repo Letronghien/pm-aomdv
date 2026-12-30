@@ -1,0 +1,7 @@
+2026-12-30 09:36:46  START full
+2026-12-30 09:36:47  2310 runs, 7 in parallel, results in /home/letronghien/fanet/fanet-multipath/results/full
+Merged 2310 runs, 0 missing
+Next: bash scripts/push_results.sh full
+2026-12-30 16:28:50  SIMULATION: done
+2026-12-30 16:29:02  ANALYSIS: done
+2026-12-30 16:29:02  COMPRESSION: done (324K)
