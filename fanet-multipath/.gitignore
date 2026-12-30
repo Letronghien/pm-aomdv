@@ -1,0 +1,7 @@
+.bin
+.built
+results/*/runs/
+results/*/.srchash
+__pycache__/
+build.log
+results/*/push.log
